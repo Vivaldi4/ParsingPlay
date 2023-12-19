@@ -69,13 +69,13 @@ namespace ParsingPlay
                             if (!hasFraction)
                             {
                                 if (decimal.TryParse(matchValue.Replace(" ", "").Replace(",", "."), out decimal number))
-                                {   if (valuesMin[i] == null) { valuesMin.Add($"{number:0.00}"); } else { valuesMax.Add($"{number:0.00}"); }
+                                {   if (valuesMin.Count <= i) { valuesMin.Add($"{number:0.00}"); } else { valuesMax.Add($"{number:0.00}"); }
                                     Console.WriteLine($"{number:0.00}");
                                 }
                             }
                             else
                             {
-                                if (valuesMin[i] == null) { valuesMin.Add(matchValue); } else { valuesMax.Add(matchValue); }
+                                if (valuesMin.Count <= i) { valuesMin.Add(matchValue); } else { valuesMax.Add(matchValue); }
                                 Console.WriteLine(matchValue);
                             }
                         }
