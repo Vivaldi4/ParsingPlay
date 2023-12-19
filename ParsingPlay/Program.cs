@@ -40,7 +40,6 @@ namespace ParsingPlay
 
                     // Navigate to the modified URL
                     driver.Navigate().GoToUrl(modifiedUrl);
-                    allData.Add(valuesCodeCountry[i]);
                     // Perform actions on the page here
                     // Example: Find and extract values from elements
 
@@ -57,7 +56,7 @@ namespace ParsingPlay
                         IWebElement element = driver.FindElement(By.CssSelector("#yDmH0d > div.VfPpkd-Sx9Kwc.cC1eCc.UDxLd.PzCPDd.HQdjr.VfPpkd-Sx9Kwc-OWXEXe-FNFY6c > div.VfPpkd-wzTsW > div > div > div > div > div.fysCi > div.G1zzid > div:nth-child(5) > div.reAt0"));
                         string value = element.Text;
                         //Получаю Название игры
-                        if (i == 1){ IWebElement namegame = driver.FindElement(By.CssSelector("#yDmH0d > div.VfPpkd-Sx9Kwc.cC1eCc.UDxLd.PzCPDd.HQdjr.VfPpkd-Sx9Kwc-OWXEXe-FNFY6c > div.VfPpkd-wzTsW > div > div > div > div > div.t8iiQe > div > div > h5")); allData.Add(namegame.Text); }
+                        if (i == 1){ IWebElement namegame = driver.FindElement(By.CssSelector("#yDmH0d > div.VfPpkd-Sx9Kwc.cC1eCc.UDxLd.PzCPDd.HQdjr.VfPpkd-Sx9Kwc-OWXEXe-FNFY6c > div.VfPpkd-wzTsW > div > div > div > div > div.t8iiQe > div > div > h5")); allData.Add(namegame.Text); Console.WriteLine($"Name the game: {namegame.Text} или {allData[0]}"); }
                         //string pattern = @"(\b\d[\d., ]+\d\b)";
                         string pattern = @"(\b\d{1,3}(?:[., ]\d{3})*(?:,\d{1,2})?\b)";
                         MatchCollection matches = Regex.Matches(value, pattern);
@@ -81,8 +80,8 @@ namespace ParsingPlay
                         }
 
                         Console.WriteLine($"Value of element in {valuesCodeCountry[i]}: {value}");
-                        valuesMinInUsd.Add($"=GOOGLEFINANCE(\"USD{valuesCodeMoney[i]}\")*{valuesMin}");
-                        valuesMaxInUsd.Add($"=GOOGLEFINANCE(\"USD{valuesCodeMoney[i]}\")*{valuesMax}");
+                        valuesMinInUsd.Add($"=GOOGLEFINANCE(\"USD{valuesCodeMoney[i]}\")*{valuesMin[i]}");
+                        valuesMaxInUsd.Add($"=GOOGLEFINANCE(\"USD{valuesCodeMoney[i]}\")*{valuesMax[i]}");
                     }
                     catch (NoSuchElementException)
                     {
@@ -98,7 +97,7 @@ namespace ParsingPlay
                 //WriteToCSV(filePath, allData);
                 //Console.WriteLine("Данные успешно записаны в CSV файл.");
                 string newSheetId = helper.CreateNewSheet(allData[0]);
-                helper.SetAll(newSheetId, new List<List<string>> { valuesCodeCountry,valuesCountry,valuesMin,valuesMax,valuesCodeMoney,valuesMinInUsd,valuesMaxInUsd });
+                helper.SetAll(newSheetId, new List<List<string>> { valuesCodeCountry, valuesCountry, valuesMin, valuesMax, valuesCodeMoney, valuesMinInUsd, valuesMaxInUsd });
                 // Close the browser
                 driver.Quit();
             }

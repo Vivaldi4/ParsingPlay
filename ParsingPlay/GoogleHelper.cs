@@ -178,7 +178,8 @@ namespace ParsingPlay
                 valuesToWrite.Add(rowData);
             }
             // Определяем диапазон для записи данных
-            string range = $"{this.sheetName}!A1:{(char)('A' + columnsData.Length - 1)}{valuesToWrite.Count}";
+            char lastColumn = (char)('A' + columnsData[0].Count - 1);
+            string range = $"{this.sheetName}!A1:{lastColumn}{valuesToWrite[0].Count}";
 
             // Создаем объект ValueRange и устанавливаем в него значения
             var valueRange = new Google.Apis.Sheets.v4.Data.ValueRange
