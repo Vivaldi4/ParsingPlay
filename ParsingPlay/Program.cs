@@ -21,8 +21,8 @@ namespace ParsingPlay
             Console.WriteLine("Укажите сылку на игру которую хотите проверить без 2х символов");
             string baseUrl = Console.ReadLine(); // Replace with your base URL
             List<string> valuesCodeCountry = new List<string> { "Код Страны","BO", "BR", "CL", "CO", "CR", "MX", "PY", "PE", "DZ", "BG", "CZ", "DK", "EG", "GE", "GH", "HU", "IQ", "IL", "JO", "KE", "LI", "MA", "NG", "PL", "NO", "QA", "RO", "SA", "RS", "ZA", "SE", "CH", "TZ", "TR", "AE", "BD", "HK", "IN", "ID", "JP", "MO", "MM", "NZ", "PK", "PH", "KR", "SG", "LK", "TW", "TH", "VN", "KZ", "UA", };
-            List<string> valuesCountry = new List<string> { "Страна","", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "" };
-            List<string> valuesCodeMoney = new List<string> { "Код валюты" };
+            List<string> valuesCountry = new List<string> { "Страна", "Боливия", "Бразилия", "Чили", "Колумбия", "Коста-Рика", "Мексика", "Парагвай", "Перу", "Алжир", "Болгария", "Чехия", "Дания", "Египет", "Грузия", "Гана", "Венгрия", "Ирак", "Израиль", "Иордания", "Кения", "Лихтенштейн", "Марокко", "Нигерия", "Польша", "Норвегия", "Катар", "Румыния", "Саудовская Аравия", "Сербия", "Южно-Африканская Республика", "Швеция", "Швейцария", "Танзания", "Турция", "Объединенные Арабские Эмираты", "Бангладеш", "Гонконг", "Индия", "Индонезия", "Япония", "Макау", "Мьянма", "Новая Зеландия", "Пакистан", "Филиппины", "Южная Корея", "Сингапур", "Шри-Ланка", "Тайвань", "Таиланд", "Вьетнам", "Казахстан", "Украина" };
+            List<string> valuesCodeMoney = new List<string> { "Код валюты" ,""};
             List<string> valuesMin = new List<string> { "Мин цена" };
             List<string> valuesMax = new List<string> { "Макс цена" };
             List<string> valuesMinInUsd = new List<string> { "Мин в USD" };
