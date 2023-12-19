@@ -79,7 +79,10 @@ namespace ParsingPlay
                                 Console.WriteLine(matchValue);
                             }
                         }
+
                         Console.WriteLine($"Value of element in {valuesCodeCountry[i]}: {value}");
+                        valuesMinInUsd.Add($"=GOOGLEFINANCE(\"USD{valuesCodeMoney[i]}\")*{valuesMin}");
+                        valuesMaxInUsd.Add($"=GOOGLEFINANCE(\"USD{valuesCodeMoney[i]}\")*{valuesMax}");
                     }
                     catch (NoSuchElementException)
                     {
