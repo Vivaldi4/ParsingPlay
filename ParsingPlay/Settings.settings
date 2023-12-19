@@ -1,0 +1,12 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="ParsingPlay" GeneratedClassName="Settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="GoogleToken" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">{"installed":{"client_id":"922201954439-1r8q100d443ftsmv2porscirsnlhujq2.apps.googleusercontent.com","project_id":"learningtogethersharp-408513","auth_uri":"https://accounts.google.com/o/oauth2/auth","token_uri":"https://oauth2.googleapis.com/token","auth_provider_x509_cert_url":"https://www.googleapis.com/oauth2/v1/certs","client_secret":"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","redirect_uris":["http://localhost"]}}</Value>
+    </Setting>
+    <Setting Name="SheetFileName" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">GoogPlay</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>

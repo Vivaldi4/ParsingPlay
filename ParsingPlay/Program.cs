@@ -1,0 +1,125 @@
+﻿using System;
+using System.IO;
+using OpenQA.Selenium;
+using OpenQA.Selenium.Chrome;
+using OpenQA.Selenium.Support.UI;
+using System.Collections.Generic;
+using System.Threading;
+using System.Text.RegularExpressions;
+using System.Runtime.CompilerServices;
+namespace ParsingPlay
+{
+    internal class Program
+    {
+        
+        
+        static void Main(string[] args)
+        {
+            ChromeDriverService service = ChromeDriverService.CreateDefaultService();
+            ChromeOptions options = new ChromeOptions();
+            ChromeDriver driver = new ChromeDriver(service, options);
+            Console.WriteLine("Укажите сылку на игру которую хотите проверить без 2х символов");
+            string baseUrl = Console.ReadLine(); // Replace with your base URL
+            List<string> valuesCodeCountry = new List<string> { "Код Страны","BO", "BR", "CL", "CO", "CR", "MX", "PY", "PE", "DZ", "BG", "CZ", "DK", "EG", "GE", "GH", "HU", "IQ", "IL", "JO", "KE", "LI", "MA", "NG", "PL", "NO", "QA", "RO", "SA", "RS", "ZA", "SE", "CH", "TZ", "TR", "AE", "BD", "HK", "IN", "ID", "JP", "MO", "MM", "NZ", "PK", "PH", "KR", "SG", "LK", "TW", "TH", "VN", "KZ", "UA", };
+            List<string> valuesCountry = new List<string> { "Страна","", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "" };
+            List<string> valuesCodeMoney = new List<string> { "Код валюты" };
+            List<string> valuesMin = new List<string> { "Мин цена" };
+            List<string> valuesMax = new List<string> { "Макс цена" };
+            List<string> valuesMinInUsd = new List<string> { "Мин в USD" };
+            List<string> valuesMaxInUsd = new List<string> { "Макс в USD" };
+            List<string> allData = new List<string> { };
+            // Создаем экземпляр GoogleHelper
+            GoogleHelper helper = new GoogleHelper(Settings.Default.GoogleToken, Settings.Default.SheetFileName);
+            bool success = helper.Start().Result;
+            if (success)
+            {
+                for (int i = 1; i < valuesCodeCountry.Count; i++)
+                {
+                    // Modify the last two characters of the URL
+                    string modifiedUrl = $"{baseUrl}{valuesCodeCountry[i]}";
+
+                    // Navigate to the modified URL
+                    driver.Navigate().GoToUrl(modifiedUrl);
+                    allData.Add(valuesCodeCountry[i]);
+                    // Perform actions on the page here
+                    // Example: Find and extract values from elements
+
+                    try
+                    {
+                        // Найди элемент кнопки по атрибуту aria-label
+                        IWebElement button = driver.FindElement(By.XPath("//button[@aria-label='Подробнее об игре \"Описание игры\"']"));
+
+                        // Нажми на кнопку
+                        button.Click();
+
+                        System.Threading.Thread.Sleep(1000);
+                        // Найди элемент по указанному CSS-селектору
+                        IWebElement element = driver.FindElement(By.CssSelector("#yDmH0d > div.VfPpkd-Sx9Kwc.cC1eCc.UDxLd.PzCPDd.HQdjr.VfPpkd-Sx9Kwc-OWXEXe-FNFY6c > div.VfPpkd-wzTsW > div > div > div > div > div.fysCi > div.G1zzid > div:nth-child(5) > div.reAt0"));
+                        string value = element.Text;
+                        //Получаю Название игры
+                        if (i == 1){ IWebElement namegame = driver.FindElement(By.CssSelector("#yDmH0d > div.VfPpkd-Sx9Kwc.cC1eCc.UDxLd.PzCPDd.HQdjr.VfPpkd-Sx9Kwc-OWXEXe-FNFY6c > div.VfPpkd-wzTsW > div > div > div > div > div.t8iiQe > div > div > h5")); allData.Add(namegame.Text); }
+                        //string pattern = @"(\b\d[\d., ]+\d\b)";
+                        string pattern = @"(\b\d{1,3}(?:[., ]\d{3})*(?:,\d{1,2})?\b)";
+                        MatchCollection matches = Regex.Matches(value, pattern);
+
+                        foreach (Match match in matches)
+                        {
+                            string matchValue = match.Groups[1].Value;
+                            bool hasFraction = matchValue.Contains(",") || matchValue.Contains(".");
+                            if (!hasFraction)
+                            {
+                                if (decimal.TryParse(matchValue.Replace(" ", "").Replace(",", "."), out decimal number))
+                                {   if (valuesMin[i] == null) { valuesMin.Add($"{number:0.00}"); } else { valuesMax.Add($"{number:0.00}"); }
+                                    Console.WriteLine($"{number:0.00}");
+                                }
+                            }
+                            else
+                            {
+                                if (valuesMin[i] == null) { valuesMin.Add(matchValue); } else { valuesMax.Add(matchValue); }
+                                Console.WriteLine(matchValue);
+                            }
+                        }
+                        Console.WriteLine($"Value of element in {valuesCodeCountry[i]}: {value}");
+                    }
+                    catch (NoSuchElementException)
+                    {
+                        Console.WriteLine($"Element not found on {modifiedUrl}");
+                    }
+
+                    // You can add additional logic or actions here
+
+                    // Optional: Add a delay between page accesses to avoid overwhelming the server
+                    //System.Threading.Thread.Sleep(2000); // Adjust the delay time (in milliseconds) as needed
+                }
+                //string filePath = "C:\\Users\\max.REGPALATA\\source\\repos\\ParsingPlay\\outputcsv\\output.csv"; // Путь к вашему CSV файлу
+                //WriteToCSV(filePath, allData);
+                //Console.WriteLine("Данные успешно записаны в CSV файл.");
+                string newSheetId = helper.CreateNewSheet(allData[0]);
+                helper.SetAll(newSheetId, new List<List<string>> { valuesCodeCountry,valuesCountry,valuesMin,valuesMax,valuesCodeMoney,valuesMinInUsd,valuesMaxInUsd });
+                // Close the browser
+                driver.Quit();
+            }
+            else { Console.WriteLine("Гугл хелпер не стартанул");}
+        }
+        static void WriteToCSV(string filePath, List<string> allData)
+        {
+            try
+            {
+                using (StreamWriter writer = new StreamWriter(filePath))
+                {
+                    for (int i = 0; i < allData.Count; i += 3)
+                    {
+                        writer.WriteLine($"{allData[i]};{allData[i + 1]};{allData[i + 2]}");
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Произошла ошибка: {ex.Message}");
+            }
+        }
+        
+
+    }
+    
+}
