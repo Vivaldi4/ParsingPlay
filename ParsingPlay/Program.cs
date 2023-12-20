@@ -20,9 +20,9 @@ namespace ParsingPlay
         static async Task Main(string[] args)
         {
             await Task.Delay(1000);
-            //ChromeDriverService service = ChromeDriverService.CreateDefaultService();
-            //ChromeOptions options = new ChromeOptions();
-            IWebDriver driver = new ChromeDriver();
+            ChromeDriverService service = ChromeDriverService.CreateDefaultService();
+            ChromeOptions options = new ChromeOptions();
+            ChromeDriver driver = new ChromeDriver(service,options);
             Console.WriteLine("Укажите сылку на игру которую хотите проверить без 2х символов");
             string baseUrl = Console.ReadLine(); // Replace with your base URL
             List<string> valuesCodeCountry = new List<string> { "Code country", "BO", "BR", "CL", "CO", "CR", "MX", "PY", "PE", "DZ", "BG", "CZ", "DK", "EG", "GE", "GH", "HU", "IQ", "IL", "JO", "KE", "LI", "MA", "NG", "PL", "NO", "QA", "RO", "SA", "RS", "ZA", "SE", "CH", "TZ", "TR", "AE", "BD", "HK", "IN", "ID", "JP", "MO", "MM", "NZ", "PK", "PH", "KR", "SG", "LK", "TW", "TH", "VN", "KZ", "UA", };
@@ -50,57 +50,64 @@ namespace ParsingPlay
                     {
                         //driver.FindElement(By.XPath("//button[@aria-label='Подробнее об игре \"Описание игры\"']")).Click();
                         // Найди элемент кнопки по атрибуту aria-label
-                        driver.FindElement(By.XPath(Ops), 10).Click();
+                        driver.FindElement(By.XPath(Ops)).Click();
 
-                        //System.Threading.Thread.Sleep(1000);
+                        System.Threading.Thread.Sleep(1000);
 
                         // Найди элемент по указанному CSS-селектору
-                        var value = driver.FindElement(By.CssSelector(Price), 10).Text;
+                        var value = driver.FindElement(By.CssSelector(Price)).Text;
                         //Получаю Название игры
                         if (i == 1)
                         {  
-                            allData.Add(driver.FindElement(By.CssSelector(Game), 10).Text); 
+                            allData.Add(driver.FindElement(By.CssSelector(Game)).Text); 
                             await helper.CreateNewSheetAsync(allData[0]);
                         }
                         //string pattern = @"(\b\d[\d., ]+\d\b)";
                         string pattern = @"(\b\d{1,3}(?:[., ]\d{3})*(?:,\d{1,2})?\b)";
                         MatchCollection matches = Regex.Matches(value, pattern);
-
-                        foreach (Match match in matches)
+                        if ((value == "Подробнее")|| (value== "16+ • Грубое насилие Узнать больше"))
                         {
-                            string matchValue = match.Groups[1].Value;
-                            bool hasFraction = matchValue.Contains(",") || matchValue.Contains(".");
-                            if (!hasFraction)
+                            valuesMin.Add("Нет цены!"); valuesMax.Add("Нет цены!");valuesMinInUsd.Add("Нет цены!");valuesMaxInUsd.Add("Нет цены!");
+                        }
+                        else
+                        {
+                            foreach (Match match in matches)
                             {
-                                if (decimal.TryParse(matchValue.Replace(" ", "").Replace(",", "."), out decimal number))
-                                {   if (valuesMin.Count <= i) 
-                                    { 
-                                        valuesMin.Add($"{number:0.00}".Replace(" ", ""));
-                                    } 
-                                    else 
+                                string matchValue = match.Groups[1].Value;
+                                bool hasFraction = matchValue.Contains(",") || matchValue.Contains(".");
+                                if (!hasFraction)
+                                {
+                                    if (decimal.TryParse(matchValue.Replace(" ", "").Replace(",", "."), out decimal number))
                                     {
-                                        valuesMax.Add($"{number:0.00}".Replace(" ", "")); 
+                                        if (valuesMin.Count <= i)
+                                        {
+                                            valuesMin.Add($"{number:0.00}".Replace(" ", ""));
+                                        }
+                                        else
+                                        {
+                                            valuesMax.Add($"{number:0.00}".Replace(" ", ""));
+                                        }
+                                        Console.WriteLine($"{number:0.00}");
                                     }
-                                    Console.WriteLine($"{number:0.00}");
-                                }
-                            }
-                            else
-                            {
-                                if (valuesMin.Count <= i) 
-                                { 
-                                    valuesMin.Add(matchValue.Replace(" ", ""));
                                 }
                                 else
-                                { 
-                                    valuesMax.Add(matchValue.Replace(" ", "")); 
+                                {
+                                    if (valuesMin.Count <= i)
+                                    {
+                                        valuesMin.Add(matchValue.Replace(" ", ""));
+                                    }
+                                    else
+                                    {
+                                        valuesMax.Add(matchValue.Replace(" ", ""));
+                                    }
+                                    Console.WriteLine(matchValue);
                                 }
-                                Console.WriteLine(matchValue);
                             }
-                        }
 
-                        Console.WriteLine($"Value of element in {valuesCodeCountry[i]}: {value}");
-                        valuesMinInUsd.Add($"=GOOGLEFINANCE(\"{valuesCodeMoney[i]}USD\")*{valuesMin[i]}");
-                        valuesMaxInUsd.Add($"=GOOGLEFINANCE(\"{valuesCodeMoney[i]}USD\")*{valuesMax[i]}");
+                            Console.WriteLine($"Value of element in {valuesCodeCountry[i]}: {value}");
+                            valuesMinInUsd.Add($"=GOOGLEFINANCE(\"{valuesCodeMoney[i]}USD\")*{valuesMin[i]}");
+                            valuesMaxInUsd.Add($"=GOOGLEFINANCE(\"{valuesCodeMoney[i]}USD\")*{valuesMax[i]}");
+                        }
                     }
                     catch (NoSuchElementException)
                     {

@@ -6,7 +6,7 @@ namespace ParsingPlay
 {
     public static class Helper
     {
-        public static bool WaitForAjax(this IWebDriver driver, TimeSpan timeSpan)
+        /*ublic static bool WaitForAjax(this IWebDriver driver, TimeSpan timeSpan)
         {
             var wait = new WebDriverWait(driver, timeSpan);
             return wait.Until(d => (bool)(d as IJavaScriptExecutor).ExecuteScript("return jQuery.active == 0"));
@@ -20,6 +20,6 @@ namespace ParsingPlay
                 return wait.Until(drv => drv.FindElement(by));
             }
             return driver.FindElement(by);
-        }
+        }*/
     }
 }
