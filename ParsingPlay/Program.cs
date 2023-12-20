@@ -13,10 +13,13 @@ namespace ParsingPlay
 {
     internal class Program
     {
-        
-        
-        static void Main(string[] args)
+        private const string Ops = "//button[@aria-label='Подробнее об игре \"Описание игры\"']";//Описание игры
+        private const string Price = "#yDmH0d > div.VfPpkd-Sx9Kwc.cC1eCc.UDxLd.PzCPDd.HQdjr.VfPpkd-Sx9Kwc-OWXEXe-FNFY6c > div.VfPpkd-wzTsW > div > div > div > div > div.fysCi > div.G1zzid > div:nth-child(5) > div.reAt0";//Цена за донат
+        private const string Game = "#yDmH0d > div.VfPpkd-Sx9Kwc.cC1eCc.UDxLd.PzCPDd.HQdjr.VfPpkd-Sx9Kwc-OWXEXe-FNFY6c > div.VfPpkd-wzTsW > div > div > div > div > div.t8iiQe > div > div > h5";//название игры
+
+        static async Task Main(string[] args)
         {
+            await Task.Delay(1000);
             ChromeDriverService service = ChromeDriverService.CreateDefaultService();
             ChromeOptions options = new ChromeOptions();
             ChromeDriver driver = new ChromeDriver(service, options);
@@ -32,7 +35,7 @@ namespace ParsingPlay
             List<string> allData = new List<string> { };
             // Создаем экземпляр GoogleHelper
             GoogleHelper helper = new GoogleHelper(Settings.Default.GoogleToken, Settings.Default.SheetFileName);
-            bool success = helper.Start().Result;
+            bool success = await helper.Start();
             if (success)
             {
                 for (int i = 1; i < valuesCodeCountry.Count; i++)
@@ -42,23 +45,22 @@ namespace ParsingPlay
 
                     // Navigate to the modified URL
                     driver.Navigate().GoToUrl(modifiedUrl);
-                    // Perform actions on the page here
-                    // Example: Find and extract values from elements
-
+                    
                     try
                     {
                         // Найди элемент кнопки по атрибуту aria-label
-                        IWebElement button = driver.FindElement(By.XPath("//button[@aria-label='Подробнее об игре \"Описание игры\"']"));
+                        driver.FindElement(By.XPath(Ops),2).Click();
 
-                        // Нажми на кнопку
-                        button.Click();
+                        //System.Threading.Thread.Sleep(1000);
 
-                        System.Threading.Thread.Sleep(1000);
                         // Найди элемент по указанному CSS-селектору
-                        IWebElement element = driver.FindElement(By.CssSelector("#yDmH0d > div.VfPpkd-Sx9Kwc.cC1eCc.UDxLd.PzCPDd.HQdjr.VfPpkd-Sx9Kwc-OWXEXe-FNFY6c > div.VfPpkd-wzTsW > div > div > div > div > div.fysCi > div.G1zzid > div:nth-child(5) > div.reAt0"));
-                        string value = element.Text;
+                        var value = driver.FindElement(By.CssSelector(Price),2).Text;
                         //Получаю Название игры
-                        if (i == 1){ IWebElement namegame = driver.FindElement(By.CssSelector("#yDmH0d > div.VfPpkd-Sx9Kwc.cC1eCc.UDxLd.PzCPDd.HQdjr.VfPpkd-Sx9Kwc-OWXEXe-FNFY6c > div.VfPpkd-wzTsW > div > div > div > div > div.t8iiQe > div > div > h5")); allData.Add(namegame.Text); helper.CreateNewSheet(allData[0]); }
+                        if (i == 1)
+                        {  
+                            allData.Add(driver.FindElement(By.CssSelector(Game), 2).Text); 
+                            await helper.CreateNewSheetAsync(allData[0]);
+                        }
                         //string pattern = @"(\b\d[\d., ]+\d\b)";
                         string pattern = @"(\b\d{1,3}(?:[., ]\d{3})*(?:,\d{1,2})?\b)";
                         MatchCollection matches = Regex.Matches(value, pattern);
@@ -123,7 +125,6 @@ namespace ParsingPlay
                 Console.WriteLine($"Произошла ошибка: {ex.Message}");
             }
         }
-        
 
     }
     

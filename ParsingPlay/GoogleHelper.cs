@@ -87,7 +87,7 @@ namespace ParsingPlay
 
             return false;
         }
-        internal async void CreateNewSheet(string sheetName)
+        internal async Task CreateNewSheetAsync(string sheetName)
         {
             // Создаем новый объект листа
             var addSheetRequest = new Request
@@ -110,9 +110,9 @@ namespace ParsingPlay
             // Выполняем запрос на добавление нового листа
             var request = this.sheetService.Spreadsheets.BatchUpdate(batchUpdateSpreadsheetRequest, this.sheetFileId);
             request.Execute();
-            await this.UpdateSheetInfo(sheetName);
+            await this.UpdateSheetInfoAsync(sheetName);
         }
-        internal async Task UpdateSheetInfo(string newSheetName)
+        internal async Task UpdateSheetInfoAsync(string newSheetName)
         {
             var spreadsheet =  await this.sheetService.Spreadsheets.Get(this.sheetFileId).ExecuteAsync();
             var sheets = spreadsheet.Sheets;
