@@ -16,13 +16,13 @@ namespace ParsingPlay
         private const string Ops = "//button[@aria-label='Подробнее об игре \"Описание игры\"']";//Описание игры
         private const string Price = "#yDmH0d > div.VfPpkd-Sx9Kwc.cC1eCc.UDxLd.PzCPDd.HQdjr.VfPpkd-Sx9Kwc-OWXEXe-FNFY6c > div.VfPpkd-wzTsW > div > div > div > div > div.fysCi > div.G1zzid > div:nth-child(5) > div.reAt0";//Цена за донат
         private const string Game = "#yDmH0d > div.VfPpkd-Sx9Kwc.cC1eCc.UDxLd.PzCPDd.HQdjr.VfPpkd-Sx9Kwc-OWXEXe-FNFY6c > div.VfPpkd-wzTsW > div > div > div > div > div.t8iiQe > div > div > h5";//название игры
-
+        
         static async Task Main(string[] args)
         {
             await Task.Delay(1000);
-            ChromeDriverService service = ChromeDriverService.CreateDefaultService();
-            ChromeOptions options = new ChromeOptions();
-            ChromeDriver driver = new ChromeDriver(service, options);
+            //ChromeDriverService service = ChromeDriverService.CreateDefaultService();
+            //ChromeOptions options = new ChromeOptions();
+            IWebDriver driver = new ChromeDriver();
             Console.WriteLine("Укажите сылку на игру которую хотите проверить без 2х символов");
             string baseUrl = Console.ReadLine(); // Replace with your base URL
             List<string> valuesCodeCountry = new List<string> { "Code country", "BO", "BR", "CL", "CO", "CR", "MX", "PY", "PE", "DZ", "BG", "CZ", "DK", "EG", "GE", "GH", "HU", "IQ", "IL", "JO", "KE", "LI", "MA", "NG", "PL", "NO", "QA", "RO", "SA", "RS", "ZA", "SE", "CH", "TZ", "TR", "AE", "BD", "HK", "IN", "ID", "JP", "MO", "MM", "NZ", "PK", "PH", "KR", "SG", "LK", "TW", "TH", "VN", "KZ", "UA", };
@@ -48,17 +48,18 @@ namespace ParsingPlay
                     
                     try
                     {
+                        //driver.FindElement(By.XPath("//button[@aria-label='Подробнее об игре \"Описание игры\"']")).Click();
                         // Найди элемент кнопки по атрибуту aria-label
-                        driver.FindElement(By.XPath(Ops), 2).Click();
+                        driver.FindElement(By.XPath(Ops), 10).Click();
 
                         //System.Threading.Thread.Sleep(1000);
 
                         // Найди элемент по указанному CSS-селектору
-                        var value = driver.FindElement(By.CssSelector(Price), 2).Text;
+                        var value = driver.FindElement(By.CssSelector(Price), 10).Text;
                         //Получаю Название игры
                         if (i == 1)
                         {  
-                            allData.Add(driver.FindElement(By.CssSelector(Game), 2).Text); 
+                            allData.Add(driver.FindElement(By.CssSelector(Game), 10).Text); 
                             await helper.CreateNewSheetAsync(allData[0]);
                         }
                         //string pattern = @"(\b\d[\d., ]+\d\b)";
