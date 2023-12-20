@@ -7,6 +7,8 @@ using System.Collections.Generic;
 using System.Threading;
 using System.Text.RegularExpressions;
 using System.Runtime.CompilerServices;
+using System.Threading.Tasks;
+
 namespace ParsingPlay
 {
     internal class Program
@@ -20,13 +22,13 @@ namespace ParsingPlay
             ChromeDriver driver = new ChromeDriver(service, options);
             Console.WriteLine("Укажите сылку на игру которую хотите проверить без 2х символов");
             string baseUrl = Console.ReadLine(); // Replace with your base URL
-            List<string> valuesCodeCountry = new List<string> { "Код Страны", "BO", "BR", "CL", "CO", "CR", "MX", "PY", "PE", "DZ", "BG", "CZ", "DK", "EG", "GE", "GH", "HU", "IQ", "IL", "JO", "KE", "LI", "MA", "NG", "PL", "NO", "QA", "RO", "SA", "RS", "ZA", "SE", "CH", "TZ", "TR", "AE", "BD", "HK", "IN", "ID", "JP", "MO", "MM", "NZ", "PK", "PH", "KR", "SG", "LK", "TW", "TH", "VN", "KZ", "UA", };
-            List<string> valuesCountry = new List<string> { "Страна", "Боливия", "Бразилия", "Чили", "Колумбия", "Коста-Рика", "Мексика", "Парагвай", "Перу", "Алжир", "Болгария", "Чехия", "Дания", "Египет", "Грузия", "Гана", "Венгрия", "Ирак", "Израиль", "Иордания", "Кения", "Лихтенштейн", "Марокко", "Нигерия", "Польша", "Норвегия", "Катар", "Румыния", "Саудовская Аравия", "Сербия", "Южно-Африканская Республика", "Швеция", "Швейцария", "Танзания", "Турция", "Объединенные Арабские Эмираты", "Бангладеш", "Гонконг", "Индия", "Индонезия", "Япония", "Макау", "Мьянма", "Новая Зеландия", "Пакистан", "Филиппины", "Южная Корея", "Сингапур", "Шри-Ланка", "Тайвань", "Таиланд", "Вьетнам", "Казахстан", "Украина" };
-            List<string> valuesCodeMoney = new List<string> { "Код валюты", "BOB", "BRL", "CLP", "COP", "CRC", "MXN", "PYG", "PEN", "DZD", "BGN", "CZK", "DKK", "EGP", "GEL", "GHC", "HUF", "IQD", "ILS", "JOD", "KES", "CHF", "MAD", "NGN", "PLN", "NOK", "QAR", "RON", "SAR", "CSD", "ZAR", "SEK", "CHF", "TZS", "TRY", "AED", "BDT", "HKD", "INR", "IDR", "JPY", "MOP", "MMK", "NZD", "PKR", "PHP", "KRW", "SGD", "LKR", "TWD", "THB", "VND", "KZT", "UAH" };
-            List<string> valuesMin = new List<string> { "Мин цена" };
-            List<string> valuesMax = new List<string> { "Макс цена" };
-            List<string> valuesMinInUsd = new List<string> { "Мин в USD" };
-            List<string> valuesMaxInUsd = new List<string> { "Макс в USD" };
+            List<string> valuesCodeCountry = new List<string> { "Code country", "BO", "BR", "CL", "CO", "CR", "MX", "PY", "PE", "DZ", "BG", "CZ", "DK", "EG", "GE", "GH", "HU", "IQ", "IL", "JO", "KE", "LI", "MA", "NG", "PL", "NO", "QA", "RO", "SA", "RS", "ZA", "SE", "CH", "TZ", "TR", "AE", "BD", "HK", "IN", "ID", "JP", "MO", "MM", "NZ", "PK", "PH", "KR", "SG", "LK", "TW", "TH", "VN", "KZ", "UA", };
+            List<string> valuesCountry = new List<string> { "Country", "Боливия", "Бразилия", "Чили", "Колумбия", "Коста-Рика", "Мексика", "Парагвай", "Перу", "Алжир", "Болгария", "Чехия", "Дания", "Египет", "Грузия", "Гана", "Венгрия", "Ирак", "Израиль", "Иордания", "Кения", "Лихтенштейн", "Марокко", "Нигерия", "Польша", "Норвегия", "Катар", "Румыния", "Саудовская Аравия", "Сербия", "Южно-Африканская Республика", "Швеция", "Швейцария", "Танзания", "Турция", "Объединенные Арабские Эмираты", "Бангладеш", "Гонконг", "Индия", "Индонезия", "Япония", "Макау", "Мьянма", "Новая Зеландия", "Пакистан", "Филиппины", "Южная Корея", "Сингапур", "Шри-Ланка", "Тайвань", "Таиланд", "Вьетнам", "Казахстан", "Украина" };
+            List<string> valuesCodeMoney = new List<string> { "Сurrency code", "BOB", "BRL", "CLP", "COP", "CRC", "MXN", "PYG", "PEN", "DZD", "BGN", "CZK", "DKK", "EGP", "GEL", "GHC", "HUF", "IQD", "ILS", "JOD", "KES", "CHF", "MAD", "NGN", "PLN", "NOK", "QAR", "RON", "SAR", "CSD", "ZAR", "SEK", "CHF", "TZS", "TRY", "AED", "BDT", "HKD", "INR", "IDR", "JPY", "MOP", "MMK", "NZD", "PKR", "PHP", "KRW", "SGD", "LKR", "TWD", "THB", "VND", "KZT", "UAH" };
+            List<string> valuesMin = new List<string> { "Min Price" };
+            List<string> valuesMax = new List<string> { "Max Price" };
+            List<string> valuesMinInUsd = new List<string> { "Min in USD" };
+            List<string> valuesMaxInUsd = new List<string> { "Max in USD" };
             List<string> allData = new List<string> { };
             // Создаем экземпляр GoogleHelper
             GoogleHelper helper = new GoogleHelper(Settings.Default.GoogleToken, Settings.Default.SheetFileName);
@@ -56,7 +58,7 @@ namespace ParsingPlay
                         IWebElement element = driver.FindElement(By.CssSelector("#yDmH0d > div.VfPpkd-Sx9Kwc.cC1eCc.UDxLd.PzCPDd.HQdjr.VfPpkd-Sx9Kwc-OWXEXe-FNFY6c > div.VfPpkd-wzTsW > div > div > div > div > div.fysCi > div.G1zzid > div:nth-child(5) > div.reAt0"));
                         string value = element.Text;
                         //Получаю Название игры
-                        if (i == 1){ IWebElement namegame = driver.FindElement(By.CssSelector("#yDmH0d > div.VfPpkd-Sx9Kwc.cC1eCc.UDxLd.PzCPDd.HQdjr.VfPpkd-Sx9Kwc-OWXEXe-FNFY6c > div.VfPpkd-wzTsW > div > div > div > div > div.t8iiQe > div > div > h5")); allData.Add(namegame.Text); Console.WriteLine($"Name the game: {namegame.Text} или {allData[0]}"); }
+                        if (i == 1){ IWebElement namegame = driver.FindElement(By.CssSelector("#yDmH0d > div.VfPpkd-Sx9Kwc.cC1eCc.UDxLd.PzCPDd.HQdjr.VfPpkd-Sx9Kwc-OWXEXe-FNFY6c > div.VfPpkd-wzTsW > div > div > div > div > div.t8iiQe > div > div > h5")); allData.Add(namegame.Text); helper.CreateNewSheet(allData[0]); }
                         //string pattern = @"(\b\d[\d., ]+\d\b)";
                         string pattern = @"(\b\d{1,3}(?:[., ]\d{3})*(?:,\d{1,2})?\b)";
                         MatchCollection matches = Regex.Matches(value, pattern);
@@ -80,7 +82,7 @@ namespace ParsingPlay
                         }
 
                         Console.WriteLine($"Value of element in {valuesCodeCountry[i]}: {value}");
-                        valuesMinInUsd.Add($"=GOOGLEFINANCE(\"USD{valuesCodeMoney[i]}\")*{valuesMin[i]}");
+                        valuesMinInUsd.Add(@"=GOOGLEFINANCE(""USD{valuesCodeMoney[i]}"")*{valuesMin[i]}");
                         valuesMaxInUsd.Add($"=GOOGLEFINANCE(\"USD{valuesCodeMoney[i]}\")*{valuesMax[i]}");
                     }
                     catch (NoSuchElementException)
@@ -96,8 +98,8 @@ namespace ParsingPlay
                 //string filePath = "C:\\Users\\max.REGPALATA\\source\\repos\\ParsingPlay\\outputcsv\\output.csv"; // Путь к вашему CSV файлу
                 //WriteToCSV(filePath, allData);
                 //Console.WriteLine("Данные успешно записаны в CSV файл.");
-                string newSheetId = helper.CreateNewSheet(allData[0]);
-                helper.SetAll(newSheetId, new List<List<string>> { valuesCodeCountry, valuesCountry, valuesMin, valuesMax, valuesCodeMoney, valuesMinInUsd, valuesMaxInUsd });
+                //string newSheetId = helper.CreateNewSheet(allData[0]);
+                helper.SetAll( new List<List<string>> { valuesCodeCountry, valuesCountry, valuesMin, valuesMax, valuesCodeMoney, valuesMinInUsd, valuesMaxInUsd });
                 // Close the browser
                 driver.Quit();
             }

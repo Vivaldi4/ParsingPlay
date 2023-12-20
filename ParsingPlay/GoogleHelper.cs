@@ -87,7 +87,7 @@ namespace ParsingPlay
 
             return false;
         }
-        internal string CreateNewSheet(string sheetName)
+        internal async void CreateNewSheet(string sheetName)
         {
             // Создаем новый объект листа
             var addSheetRequest = new Request
@@ -109,33 +109,43 @@ namespace ParsingPlay
 
             // Выполняем запрос на добавление нового листа
             var request = this.sheetService.Spreadsheets.BatchUpdate(batchUpdateSpreadsheetRequest, this.sheetFileId);
-            var response = request.Execute();
-
-            // Получаем ID созданного листа
-            var createdSheetId = response.Replies[0].AddSheet.Properties.SheetId;
-
-            return createdSheetId.ToString();
+            request.Execute();
+            await this.UpdateSheetInfo(sheetName);
         }
-        internal string Get(string sheetId, string cellName)
+        internal async Task UpdateSheetInfo(string newSheetName)
+        {
+            var spreadsheet =  await this.sheetService.Spreadsheets.Get(this.sheetFileId).ExecuteAsync();
+            var sheets = spreadsheet.Sheets;
+
+            foreach (var sheet in sheets)
+            {
+                if (sheet.Properties.Title == newSheetName)
+                {
+                    this.sheetName = sheet.Properties.Title;
+                    break;
+                }
+            }
+        }
+        internal string Get( string cellName)
         {
             var range = this.sheetName + "!" + cellName + ":" + cellName;
 
             var request = this.sheetService.Spreadsheets.Values.Get(
-                 spreadsheetId: sheetId,
+                 spreadsheetId: this.sheetFileId,
                   range: range
                 );
 
             var response = request.Execute();
             return response.Values?.First()?.First()?.ToString();
         }
-        internal void Set(string sheetId, string cellName, string value)
-        {
+        internal void Set( string cellName, string value)
+        {  
             var range = this.sheetName + "!" + cellName + ":" + cellName;
             var values = new List<IList<object>> { new List<object> { value } };
 
             var request = this.sheetService.Spreadsheets.Values.Update(
                 new Google.Apis.Sheets.v4.Data.ValueRange { Values = values },
-                 spreadsheetId: sheetId,
+                 spreadsheetId: this.sheetFileId,
                   range: range
                 );
             request.ValueInputOption =
@@ -143,7 +153,7 @@ namespace ParsingPlay
 
             var response = request.Execute();
         }
-        internal void SetAll(string sheetId, params List<List<string>>[] columnsData)
+        internal void SetAll( params List<List<string>>[] columnsData)
         {
             if (columnsData.Length == 0)
             {
@@ -179,7 +189,7 @@ namespace ParsingPlay
             }
             // Определяем диапазон для записи данных
             char lastColumn = (char)('A' + columnsData[0].Count - 1);
-            string range = $"{this.sheetName}!A1:{lastColumn}{valuesToWrite[0].Count}";
+            string range = $"{this.sheetName}!A1:{lastColumn}{columnsData[0][0].Count}";
 
             // Создаем объект ValueRange и устанавливаем в него значения
             var valueRange = new Google.Apis.Sheets.v4.Data.ValueRange
@@ -188,11 +198,11 @@ namespace ParsingPlay
             };
 
             // Создаем запрос для записи данных в таблицу
-            var request = this.sheetService.Spreadsheets.Values.Update(valueRange, sheetId, range);
+            var request = this.sheetService.Spreadsheets.Values.Update(valueRange, this.sheetFileId, range);
             request.ValueInputOption = SpreadsheetsResource.ValuesResource.UpdateRequest.ValueInputOptionEnum.USERENTERED;
 
             // Выполняем запрос
-            var response = request.Execute();
+            var response  = request.Execute();
         }
     }
 }
