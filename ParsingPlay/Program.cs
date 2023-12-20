@@ -49,12 +49,12 @@ namespace ParsingPlay
                     try
                     {
                         // Найди элемент кнопки по атрибуту aria-label
-                        driver.FindElement(By.XPath(Ops),2).Click();
+                        driver.FindElement(By.XPath(Ops), 2).Click();
 
                         //System.Threading.Thread.Sleep(1000);
 
                         // Найди элемент по указанному CSS-селектору
-                        var value = driver.FindElement(By.CssSelector(Price),2).Text;
+                        var value = driver.FindElement(By.CssSelector(Price), 2).Text;
                         //Получаю Название игры
                         if (i == 1)
                         {  
@@ -72,13 +72,27 @@ namespace ParsingPlay
                             if (!hasFraction)
                             {
                                 if (decimal.TryParse(matchValue.Replace(" ", "").Replace(",", "."), out decimal number))
-                                {   if (valuesMin.Count <= i) { valuesMin.Add($"{number:0.00}".Replace(" ", "")); } else { valuesMax.Add($"{number:0.00}".Replace(" ", "")); }
+                                {   if (valuesMin.Count <= i) 
+                                    { 
+                                        valuesMin.Add($"{number:0.00}".Replace(" ", ""));
+                                    } 
+                                    else 
+                                    {
+                                        valuesMax.Add($"{number:0.00}".Replace(" ", "")); 
+                                    }
                                     Console.WriteLine($"{number:0.00}");
                                 }
                             }
                             else
                             {
-                                if (valuesMin.Count <= i) { valuesMin.Add(matchValue.Replace(" ", "")); } else { valuesMax.Add(matchValue.Replace(" ", "")); }
+                                if (valuesMin.Count <= i) 
+                                { 
+                                    valuesMin.Add(matchValue.Replace(" ", ""));
+                                }
+                                else
+                                { 
+                                    valuesMax.Add(matchValue.Replace(" ", "")); 
+                                }
                                 Console.WriteLine(matchValue);
                             }
                         }
