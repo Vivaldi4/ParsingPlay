@@ -24,7 +24,7 @@ namespace ParsingPlay
             string baseUrl = Console.ReadLine(); // Replace with your base URL
             List<string> valuesCodeCountry = new List<string> { "Code country", "BO", "BR", "CL", "CO", "CR", "MX", "PY", "PE", "DZ", "BG", "CZ", "DK", "EG", "GE", "GH", "HU", "IQ", "IL", "JO", "KE", "LI", "MA", "NG", "PL", "NO", "QA", "RO", "SA", "RS", "ZA", "SE", "CH", "TZ", "TR", "AE", "BD", "HK", "IN", "ID", "JP", "MO", "MM", "NZ", "PK", "PH", "KR", "SG", "LK", "TW", "TH", "VN", "KZ", "UA", };
             List<string> valuesCountry = new List<string> { "Country", "Боливия", "Бразилия", "Чили", "Колумбия", "Коста-Рика", "Мексика", "Парагвай", "Перу", "Алжир", "Болгария", "Чехия", "Дания", "Египет", "Грузия", "Гана", "Венгрия", "Ирак", "Израиль", "Иордания", "Кения", "Лихтенштейн", "Марокко", "Нигерия", "Польша", "Норвегия", "Катар", "Румыния", "Саудовская Аравия", "Сербия", "Южно-Африканская Республика", "Швеция", "Швейцария", "Танзания", "Турция", "Объединенные Арабские Эмираты", "Бангладеш", "Гонконг", "Индия", "Индонезия", "Япония", "Макау", "Мьянма", "Новая Зеландия", "Пакистан", "Филиппины", "Южная Корея", "Сингапур", "Шри-Ланка", "Тайвань", "Таиланд", "Вьетнам", "Казахстан", "Украина" };
-            List<string> valuesCodeMoney = new List<string> { "Сurrency code", "BOB", "BRL", "CLP", "COP", "CRC", "MXN", "PYG", "PEN", "DZD", "BGN", "CZK", "DKK", "EGP", "GEL", "GHC", "HUF", "IQD", "ILS", "JOD", "KES", "CHF", "MAD", "NGN", "PLN", "NOK", "QAR", "RON", "SAR", "CSD", "ZAR", "SEK", "CHF", "TZS", "TRY", "AED", "BDT", "HKD", "INR", "IDR", "JPY", "MOP", "MMK", "NZD", "PKR", "PHP", "KRW", "SGD", "LKR", "TWD", "THB", "VND", "KZT", "UAH" };
+            List<string> valuesCodeMoney = new List<string> { "Сurrency code", "BOB", "BRL", "CLP", "COP", "CRC", "MXN", "PYG", "PEN", "DZD", "BGN", "CZK", "DKK", "EGP", "GEL", "GHS", "HUF", "IQD", "ILS", "JOD", "KES", "CHF", "MAD", "NGN", "PLN", "NOK", "QAR", "RON", "SAR", "RSD", "ZAR", "SEK", "CHF", "TZS", "TRY", "AED", "BDT", "HKD", "INR", "IDR", "JPY", "MOP", "MMK", "NZD", "PKR", "PHP", "KRW", "SGD", "LKR", "TWD", "THB", "VND", "KZT", "UAH" };
             List<string> valuesMin = new List<string> { "Min Price" };
             List<string> valuesMax = new List<string> { "Max Price" };
             List<string> valuesMinInUsd = new List<string> { "Min in USD" };
@@ -70,13 +70,13 @@ namespace ParsingPlay
                             if (!hasFraction)
                             {
                                 if (decimal.TryParse(matchValue.Replace(" ", "").Replace(",", "."), out decimal number))
-                                {   if (valuesMin.Count <= i) { valuesMin.Add($"{number:0.00}".Trim()); } else { valuesMax.Add($"{number:0.00}".Trim()); }
+                                {   if (valuesMin.Count <= i) { valuesMin.Add($"{number:0.00}".Replace(" ", "")); } else { valuesMax.Add($"{number:0.00}".Replace(" ", "")); }
                                     Console.WriteLine($"{number:0.00}");
                                 }
                             }
                             else
                             {
-                                if (valuesMin.Count <= i) { valuesMin.Add(matchValue.Trim()); } else { valuesMax.Add(matchValue.Trim()); }
+                                if (valuesMin.Count <= i) { valuesMin.Add(matchValue.Replace(" ", "")); } else { valuesMax.Add(matchValue.Replace(" ", "")); }
                                 Console.WriteLine(matchValue);
                             }
                         }
