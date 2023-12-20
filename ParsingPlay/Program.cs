@@ -99,7 +99,8 @@ namespace ParsingPlay
                 //WriteToCSV(filePath, allData);
                 //Console.WriteLine("Данные успешно записаны в CSV файл.");
                 //string newSheetId = helper.CreateNewSheet(allData[0]);
-                helper.SetAll( new List<List<string>> { valuesCodeCountry, valuesCountry, valuesMin, valuesMax, valuesCodeMoney, valuesMinInUsd, valuesMaxInUsd });
+                helper.SetLIstAll(valuesCodeCountry, valuesCountry, valuesMin, valuesMax, valuesCodeMoney, valuesMinInUsd, valuesMaxInUsd);
+                //helper.SetAll( new List<List<string>> { valuesCodeCountry, valuesCountry, valuesMin, valuesMax, valuesCodeMoney, valuesMinInUsd, valuesMaxInUsd });
                 // Close the browser
                 driver.Quit();
             }
