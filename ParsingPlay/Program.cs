@@ -70,20 +70,20 @@ namespace ParsingPlay
                             if (!hasFraction)
                             {
                                 if (decimal.TryParse(matchValue.Replace(" ", "").Replace(",", "."), out decimal number))
-                                {   if (valuesMin.Count <= i) { valuesMin.Add($"{number:0.00}"); } else { valuesMax.Add($"{number:0.00}"); }
+                                {   if (valuesMin.Count <= i) { valuesMin.Add($"{number:0.00}".Trim()); } else { valuesMax.Add($"{number:0.00}".Trim()); }
                                     Console.WriteLine($"{number:0.00}");
                                 }
                             }
                             else
                             {
-                                if (valuesMin.Count <= i) { valuesMin.Add(matchValue); } else { valuesMax.Add(matchValue); }
+                                if (valuesMin.Count <= i) { valuesMin.Add(matchValue.Trim()); } else { valuesMax.Add(matchValue.Trim()); }
                                 Console.WriteLine(matchValue);
                             }
                         }
 
                         Console.WriteLine($"Value of element in {valuesCodeCountry[i]}: {value}");
-                        valuesMinInUsd.Add(@"=GOOGLEFINANCE(""USD{valuesCodeMoney[i]}"")*{valuesMin[i]}");
-                        valuesMaxInUsd.Add($"=GOOGLEFINANCE(\"USD{valuesCodeMoney[i]}\")*{valuesMax[i]}");
+                        valuesMinInUsd.Add($"=GOOGLEFINANCE(\"{valuesCodeMoney[i]}USD\")*{valuesMin[i]}");
+                        valuesMaxInUsd.Add($"=GOOGLEFINANCE(\"{valuesCodeMoney[i]}USD\")*{valuesMax[i]}");
                     }
                     catch (NoSuchElementException)
                     {
