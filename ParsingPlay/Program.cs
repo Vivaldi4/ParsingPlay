@@ -74,6 +74,7 @@ namespace ParsingPlay
                             foreach (Match match in matches)
                             {
                                 string matchValue = match.Groups[1].Value;
+
                                 bool hasFraction = matchValue.Contains(",") || matchValue.Contains(".");
                                 if (!hasFraction)
                                 {
