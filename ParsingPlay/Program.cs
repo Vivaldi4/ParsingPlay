@@ -111,7 +111,7 @@ namespace ParsingPlay
                     }
                     catch (NoSuchElementException)
                     {
-                        Console.WriteLine($"Element not found on {modifiedUrl}");
+                        Console.WriteLine($"Element not found on {modifiedUrl}"); valuesMax.Add("Нет цены");valuesMin.Add("Нет цены");valuesMaxInUsd.Add("Нет цены");valuesMinInUsd.Add("Нет цены");
                     }
 
                     // You can add additional logic or actions here
