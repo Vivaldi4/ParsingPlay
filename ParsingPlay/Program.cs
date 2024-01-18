@@ -16,7 +16,7 @@ namespace ParsingPlay
         private const string Ops = "//button[@aria-label='Подробнее об игре \"Описание игры\"']";//Описание игры
         private const string Price = "#yDmH0d > div.VfPpkd-Sx9Kwc.cC1eCc.UDxLd.PzCPDd.HQdjr.VfPpkd-Sx9Kwc-OWXEXe-FNFY6c > div.VfPpkd-wzTsW > div > div > div > div > div.fysCi > div.G1zzid > div:nth-child(5) > div.reAt0";//Цена за донат
         private const string Game = "#yDmH0d > div.VfPpkd-Sx9Kwc.cC1eCc.UDxLd.PzCPDd.HQdjr.VfPpkd-Sx9Kwc-OWXEXe-FNFY6c > div.VfPpkd-wzTsW > div > div > div > div > div.t8iiQe > div > div > h5";//название игры
-        
+        private const string Fake = "#yDmH0d > div.VfPpkd-Sx9Kwc.cC1eCc.UDxLd.PzCPDd.HQdjr.VfPpkd-Sx9Kwc-OWXEXe-FNFY6c > div.VfPpkd-wzTsW > div > div > div > div > div.fysCi > div.G1zzid > div:nth-child(5) > div.q078ud";//проверка на фейк
         static async Task Main(string[] args)
         {
             await Task.Delay(1000);
@@ -52,10 +52,13 @@ namespace ParsingPlay
                         // Найди элемент кнопки по атрибуту aria-label
                         driver.FindElement(By.XPath(Ops)).Click();
 
-                        System.Threading.Thread.Sleep(1000);
+                        System.Threading.Thread.Sleep(1500);
 
                         // Найди элемент по указанному CSS-селектору
                         var value = driver.FindElement(By.CssSelector(Price)).Text;
+                        if (value == "Количество скачиваний: 10 000 000+") {
+                            value=driver.FindElement(By.CssSelector("#yDmH0d > div.VfPpkd-Sx9Kwc.cC1eCc.UDxLd.PzCPDd.HQdjr.VfPpkd-Sx9Kwc-OWXEXe-FNFY6c > div.VfPpkd-wzTsW > div > div > div > div > div.fysCi > div.G1zzid > div:nth-child(6) > div.reAt0")).Text;
+                        }
                         //Получаю Название игры
                         if (i == 1)
                         {  
@@ -65,7 +68,7 @@ namespace ParsingPlay
                         //string pattern = @"(\b\d[\d., ]+\d\b)";
                         string pattern = @"(\b\d{1,3}(?:[., ]\d{3})*(?:,\d{1,2})?\b)";
                         MatchCollection matches = Regex.Matches(value, pattern);
-                        if ((value == "Подробнее")|| (value== "16+ • Грубое насилие Узнать больше"))
+                        if ((driver.FindElement(By.CssSelector(Fake)).Text == "Разрешения") || (driver.FindElement(By.CssSelector(Fake)).Text == "Возрастные ограничения") )
                         {
                             valuesMin.Add("Нет цены!"); valuesMax.Add("Нет цены!");valuesMinInUsd.Add("Нет цены!");valuesMaxInUsd.Add("Нет цены!");
                         }
